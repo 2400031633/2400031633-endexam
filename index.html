@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Preview App</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #7b2ff7, #f107a3);
+            color: #fff;
+            text-align: center;
+        }
+
+        h1 {
+            padding-top: 25px;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .container {
+            margin: 40px auto;
+            background: #ffffff20;
+            padding: 25px;
+            width: 90%;
+            max-width: 450px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0px 4px 20px #00000040;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            background: #fff;
+            border-radius: 8px;
+            border: none;
+            width: 100%;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .preview {
+            margin-top: 20px;
+        }
+
+        img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            border-radius: 12px;
+            display: none;
+            box-shadow: 0px 4px 15px #00000070;
+        }
+
+        .btn {
+            margin-top: 20px;
+            background: #ffdd57;
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #333;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #ffe680;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Upload & Preview Image</h1>
+
+    <div class="container">
+        <p>Select any image to preview it below.</p>
+
+        <input type="file" id="imageUpload" accept="image/*">
+
+        <div class="preview">
+            <img id="previewImage" />
+        </div>
+
+        <button class="btn" onclick="resetImage()">Clear Image</button>
+    </div>
+
+    <script>
+        const imageUpload = document.getElementById("imageUpload");
+        const previewImage = document.getElementById("previewImage");
+
+        imageUpload.addEventListener("change", function () {
+            const file = this.files[0];
+            if (file) {
+                previewImage.src = URL.createObjectURL(file);
+                previewImage.style.display = "block"; // show
+            }
+        });
+
+        function resetImage() {
+            previewImage.src = "";
+            previewImage.style.display = "none";
+            imageUpload.value = null;
+        }
+    </script>
